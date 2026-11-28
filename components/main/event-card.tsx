@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { LuCalendar, LuMapPin, LuClock } from 'react-icons/lu'
+import { LuCalendar, LuMapPin, LuClock, LuStore } from 'react-icons/lu'
 import { eventTypes, type EventType } from '@/lib/events-data'
 import Link from 'next/link'
 
@@ -15,6 +15,7 @@ interface Event {
   date: string
   created_by: string
   shop_id: number | null
+  shop?: { id: number; name: string; logo_url: string | null } | null
   type: EventType
 }
 
@@ -67,9 +68,30 @@ const EventCard = ({ event }: EventCardProps) => {
 
       {/* Content */}
       <div className="p-5 bg-white">
-        <h3 className="text-xl font-bold text-gray-900 mb-2 line-clamp-1">
+        <h3 className="text-xl font-bold text-gray-900 mb-1 line-clamp-1">
           {event.name}
         </h3>
+
+        {event.shop && (
+          <Link
+            href={`/shops/${event.shop.id}`}
+            className="flex items-center gap-2 text-xs font-semibold text-gray-500 hover:underline mb-2 w-fit"
+          >
+            {event.shop.logo_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={event.shop.logo_url}
+                alt={`${event.shop.name} logo`}
+                className="size-7 rounded-md object-contain bg-gray-50 border border-gray-200 p-0.5"
+              />
+            ) : (
+              <span className="size-7 rounded-md bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400">
+                <LuStore size={14} />
+              </span>
+            )}
+            <span>Hosted by {event.shop.name}</span>
+          </Link>
+        )}
 
         <p className="text-sm text-gray-600 mb-4 line-clamp-2 min-h-[40px]">
           {event.description}

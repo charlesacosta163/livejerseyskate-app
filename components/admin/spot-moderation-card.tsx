@@ -134,8 +134,8 @@ export default function SpotModerationCard({ spot }: SpotModerationCardProps) {
 
             {spot.google_maps_url && (
               <Link href={spot.google_maps_url} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="icon">
-                  <LuExternalLink size={16} />
+                <Button variant="outline" className='w-full'>
+                  <LuExternalLink size={16} /> View
                 </Button>
               </Link>
             )}

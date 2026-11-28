@@ -4,7 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { LogoutButton } from '../logout-button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { LuMenu, LuLayoutDashboard, LuMapPin, LuCalendar, LuSettings, LuUser, LuX } from 'react-icons/lu'
+import { LuMenu, LuLayoutDashboard, LuMapPin, LuCalendar, LuSettings, LuStore, LuUser, LuUsers, LuX } from 'react-icons/lu'
 import { Button } from '@/components/ui/button'
 import { useState } from 'react'
 
@@ -59,6 +59,24 @@ const Navbar = () => {
                 >
                   <LuCalendar size={18} />
                   <span className="font-medium text-sm">Events</span>
+                </Link>
+
+                <Link 
+                  href="/dashboard/shops" 
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-colors"
+                >
+                  <LuStore size={18} />
+                  <span className="font-medium text-sm">Shop Claims</span>
+                </Link>
+
+                <Link 
+                  href="/dashboard/manage-users" 
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-colors"
+                >
+                  <LuUsers size={18} />
+                  <span className="font-medium text-sm">Manage Users</span>
                 </Link>
 
                 <div className="border-t border-white/20 my-2" />

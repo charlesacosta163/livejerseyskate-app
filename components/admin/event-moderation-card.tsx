@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { LuCheck, LuX, LuMapPin, LuCalendar, LuExternalLink, LuTriangleAlert } from 'react-icons/lu'
+import { LuCheck, LuX, LuMapPin, LuCalendar, LuExternalLink, LuTriangleAlert, LuStore } from 'react-icons/lu'
 import { approveEvent, rejectEvent } from '@/lib/actions'
 import { eventTypes } from '@/lib/events-data'
 import { useRouter } from 'next/navigation'
@@ -27,6 +27,7 @@ interface Event {
   status: string
   created_at: string
   created_by: string
+  shop?: { id: number; name: string } | null
 }
 
 interface EventModerationCardProps {
@@ -130,8 +131,13 @@ export default function EventModerationCard({ event }: EventModerationCardProps)
               {event.description}
             </p>
 
-            <div className="flex items-center gap-2 text-xs text-gray-500">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
               <span>Submitted {new Date(event.created_at).toLocaleDateString()}</span>
+              {event.shop && (
+                <Badge className="bg-amber-500 text-white text-xs">
+                  <LuStore size={12} className="mr-1" /> Shop event: {event.shop.name}
+                </Badge>
+              )}
             </div>
           </div>
 

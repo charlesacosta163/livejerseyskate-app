@@ -1,11 +1,13 @@
 
 import Link from 'next/link'
-import { LuMapPin, LuCalendar, LuClock, LuCheck } from 'react-icons/lu'
-import { getPendingSkateSpots, getPendingEvents } from '@/lib/actions'
+import { LuMapPin, LuCalendar, LuClock, LuCheck, LuStore, LuUsers } from 'react-icons/lu'
+import { getPendingSkateSpots, getPendingEvents, getPendingShopClaimCount, getAllUsersForAdmin } from '@/lib/actions'
 
 export default async function DashboardPage() {
   const pendingSpots = await getPendingSkateSpots()
   const pendingEvents = await getPendingEvents()
+  const pendingShopClaims = await getPendingShopClaimCount()
+  const totalUsers = (await getAllUsersForAdmin()).length
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -79,6 +81,69 @@ export default async function DashboardPage() {
             <div className="mt-4 pt-4 border-t border-gray-200">
               <span className="text-[#8daaff] font-semibold text-sm group-hover:underline">
                 Manage Events →
+              </span>
+            </div>
+          </div>
+        </Link>
+
+        {/* Shop Claims Card */}
+        <Link href="/dashboard/shops">
+          <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 hover:border-zinc-700 transition-all hover:shadow-lg cursor-pointer group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-12 h-12 rounded-full bg-zinc-700 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                <LuStore size={24} />
+              </div>
+              {pendingShopClaims > 0 && (
+                <span className="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                  {pendingShopClaims} Pending
+                </span>
+              )}
+            </div>
+
+            <h3 className="text-xl font-bold text-gray-900 mb-2">Shop Claims</h3>
+            <p className="text-gray-600 text-sm mb-4">
+              Approve or reject shop owners claiming their shop
+            </p>
+
+            <div className="flex items-center gap-4 text-sm text-gray-500">
+              <div className="flex items-center gap-1">
+                <LuClock size={16} />
+                <span>{pendingShopClaims} pending review</span>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <span className="text-zinc-700 font-semibold text-sm group-hover:underline">
+                Manage Claims →
+              </span>
+            </div>
+          </div>
+        </Link>
+
+        {/* Manage Users Card */}
+        <Link href="/dashboard/manage-users">
+          <div className="bg-white rounded-2xl p-6 border-2 border-gray-200 hover:border-red-500 transition-all hover:shadow-lg cursor-pointer group">
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-12 h-12 rounded-full bg-red-500 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                <LuUsers size={24} />
+              </div>
+            </div>
+
+            <h3 className="text-xl font-bold text-gray-900 mb-2">Manage Users</h3>
+            <p className="text-gray-600 text-sm mb-4">
+              See all users and change their roles
+            </p>
+
+            <div className="flex items-center gap-4 text-sm text-gray-500">
+              <div className="flex items-center gap-1">
+                <LuUsers size={16} />
+                <span>{totalUsers} users</span>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-gray-200">
+              <span className="text-red-500 font-semibold text-sm group-hover:underline">
+                Manage Users →
               </span>
             </div>
           </div>

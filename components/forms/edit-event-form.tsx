@@ -19,6 +19,7 @@ interface Event {
   name: string
   description: string
   location: string
+  google_maps_url?: string | null
   date: string
   type: string
 }
@@ -34,6 +35,7 @@ export default function EditEventForm({ event }: EditEventFormProps) {
     name: event.name,
     description: event.description,
     location: event.location,
+    google_maps_url: event.google_maps_url ?? '',
     date: event.date,
     type: event.type
   })
@@ -219,6 +221,21 @@ export default function EditEventForm({ event }: EditEventFormProps) {
             onChange={handleInputChange}
             className="border border-gray-200 rounded-lg px-4 py-2"
             placeholder="e.g. Washington Square Park, NY"
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="google-maps-url" className="text-xs font-medium">
+            Google Maps URL *
+          </label>
+          <input
+            type="url"
+            name="google-maps-url"
+            value={formData.google_maps_url}
+            onChange={(e) => setFormData(prev => ({ ...prev, google_maps_url: e.target.value }))}
+            className="border border-gray-200 rounded-lg px-4 py-2"
+            placeholder="https://maps.google.com/..."
             required
           />
         </div>

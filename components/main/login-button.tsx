@@ -1,8 +1,9 @@
 import Link from 'next/link'
 
 import { getOrCreateUserProfile } from '@/lib/supabase/user-actions'
+import { hasRole } from '@/lib/roles'
 
-import { LuLayoutDashboard, LuLogIn, LuUser } from 'react-icons/lu'
+import { LuLayoutDashboard, LuLogIn, LuStore, LuUser } from 'react-icons/lu'
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover'
 import { LogoutButton } from '../logout-button'
 import { Button } from '@/components/ui/button'
@@ -36,7 +37,17 @@ const LoginDropdownButton = async () => {
                             <span>View Account</span>
                         </Link>
 
-                        {userProfile.role === 'admin' && (
+                        {hasRole(userProfile, 'shop_owner') && (
+                        <Link 
+                            href='/account/shop-profile' 
+                            className='flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-bold bg-amber-500 text-white hover:bg-amber-600 transition-colors'
+                        >
+                            <LuStore size={16}/>
+                            <span>Shop Profile</span>
+                        </Link>
+                        )}
+
+                        {hasRole(userProfile, 'admin') && (
                         <Link 
                             href='/dashboard' 
                             className='flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm  text-[#431b07] bg-blue-300 font-bold text-white hover:bg-[#FEE0AA] transition-colors'

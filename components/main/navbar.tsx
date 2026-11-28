@@ -3,8 +3,9 @@ import Image from 'next/image';
 
 import liveJerseySkateLogo from '@/public/images/livejerseyskate-app-logo.png'
 
-import { LuCalendarDays, LuMapPinCheck, LuLogIn } from "react-icons/lu";
 import LoginDropdownButton from './login-button';
+import MobileNav from './mobile-nav';
+import { navLinks } from './nav-links';
 
 
 const Navbar = () => {
@@ -15,8 +16,18 @@ const Navbar = () => {
                 <Link href='/' className="font-black tracking-tight text-2xl"><Image src={liveJerseySkateLogo} width={75} alt='LiveJerseySkate Logo'/></Link>
 
                 <section className="flex gap-4 items-center text-sm font-medium">
-                    <Link href='/spots'><LuMapPinCheck className='inline'/> Spots</Link>
-                    <Link href='/events'><LuCalendarDays className='inline'/> Events</Link>
+                    {/* Desktop links */}
+                    {navLinks.map(({ href, label, icon: Icon }) => (
+                        <Link key={href} href={href} className="hidden sm:inline">
+                            <Icon className='inline'/> {label}
+                        </Link>
+                    ))}
+
+                    {/* Mobile dropdown */}
+                    <div className="sm:hidden">
+                        <MobileNav />
+                    </div>
+
                     <LoginDropdownButton />
                 </section>
             </nav>

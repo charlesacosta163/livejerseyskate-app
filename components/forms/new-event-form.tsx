@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { submitNewEvent } from '@/lib/actions'
 import { useState } from 'react'
-import { LuEye, LuEyeOff, LuCalendar, LuMapPin } from 'react-icons/lu'
+import { LuEye, LuEyeOff, LuCalendar, LuMapPin, LuStore } from 'react-icons/lu'
 import {
   Select,
   SelectContent,
@@ -15,12 +15,18 @@ import {
 import { eventTypes } from '@/lib/events-data'
 import Image from 'next/image'
 
-export function NewEventForm() {
+interface NewEventFormProps {
+  /** When set, the event is posted on behalf of this shop (verified again on the server). */
+  shop?: { id: number; name: string }
+}
+
+export function NewEventForm({ shop }: NewEventFormProps = {}) {
   const [showPreview, setShowPreview] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     description: '',
     location: '',
+    google_maps_url: '',
     date: '',
     type: ''
   })
@@ -93,6 +99,12 @@ export function NewEventForm() {
               <h2 className="text-2xl font-bold tracking-tight">
                 {formData.name || <span className="text-gray-400">No name yet</span>}
               </h2>
+
+              {shop && (
+                <p className="text-sm text-gray-500 flex items-center gap-1 -mt-2">
+                  <LuStore size={14} /> Hosted by {shop.name}
+                </p>
+              )}
               
               <p className="text-gray-600">
                 {formData.description || <span className="text-gray-400">No description yet</span>}
@@ -125,6 +137,19 @@ export function NewEventForm() {
           [&>div>textarea]:text-sm
         "
       >
+        {shop && (
+          <>
+            <input type="hidden" name="shop-id" value={shop.id} />
+            <div className="flex items-center gap-2 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-900">
+              <LuStore size={16} className="flex-shrink-0" />
+              <span>
+                Posting as <strong>{shop.name}</strong>. This event will show as hosted by your shop once an admin
+                approves it.
+              </span>
+            </div>
+          </>
+        )}
+
         <div className="flex flex-col gap-1">
           <label htmlFor="name" className="text-xs font-medium">
             Event Name *
@@ -188,6 +213,21 @@ export function NewEventForm() {
             onChange={handleInputChange}
             className="border border-gray-200 rounded-lg px-4 py-2"
             placeholder="e.g. Echo Lake Park, NJ"
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <label htmlFor="google-maps-url" className="text-xs font-medium">
+            Google Maps URL *
+          </label>
+          <input
+            type="url"
+            name="google-maps-url"
+            value={formData.google_maps_url}
+            onChange={(e) => setFormData(prev => ({ ...prev, google_maps_url: e.target.value }))}
+            className="border border-gray-200 rounded-lg px-4 py-2"
+            placeholder="https://maps.google.com/..."
             required
           />
         </div>

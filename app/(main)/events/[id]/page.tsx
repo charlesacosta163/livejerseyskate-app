@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { LuArrowLeft, LuCalendar, LuMapPin, LuUser, LuClock } from 'react-icons/lu'
+import { LuArrowLeft, LuCalendar, LuMapPin, LuUser, LuClock, LuStore } from 'react-icons/lu'
 import { eventTypes } from '@/lib/events-data'
 import { getEventById } from '@/lib/actions'
 import { notFound } from 'next/navigation'
@@ -84,9 +84,30 @@ const EventDetailPage = async ({ params }: EventDetailPageProps) => {
         <div className="bg-white p-6 md:p-8">
           
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-gray-900 mb-4">
+          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-gray-900 mb-2">
             {event.name}
           </h1>
+
+          {event.shop && (
+            <Link
+              href={`/shops/${event.shop.id}`}
+              className="inline-flex items-center gap-3 text-sm font-semibold text-gray-600 hover:underline mb-4"
+            >
+              {event.shop.logo_url ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={event.shop.logo_url}
+                  alt={`${event.shop.name} logo`}
+                  className="size-12 rounded-xl object-contain bg-gray-50 border border-gray-200 p-1"
+                />
+              ) : (
+                <span className="size-12 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-400">
+                  <LuStore size={22} />
+                </span>
+              )}
+              <span>Hosted by {event.shop.name}</span>
+            </Link>
+          )}
 
           {/* Key Details Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">

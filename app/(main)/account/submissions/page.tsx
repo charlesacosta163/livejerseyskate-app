@@ -3,10 +3,9 @@ import { getUserSubmissions, getUserEventSubmissions } from '@/lib/actions'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { LuExternalLink, LuMapPin, LuPencil, LuBookUser, LuSquareCheckBig, LuSettings, LuCalendar } from 'react-icons/lu'
+import { LuExternalLink, LuMapPin, LuPencil, LuCalendar } from 'react-icons/lu'
 import { spotCategories } from '@/lib/spots-data'
 import { eventTypes } from '@/lib/events-data'
-import AccountNavTabs from '@/components/main/account-nav-tabs'
 import DeleteSpotButton from '@/components/delete-spot-button'
 import DeleteEventButton from '@/components/delete-event-button'
 
@@ -17,22 +16,6 @@ const SubmissionsPage = async () => {
   const totalSubmissions = spotSubmissions.length + eventSubmissions.length
 
   return (
-    <div className='flex flex-col gap-4'>
-      
-      {/* Mobile horizontal tabs */}
-      <AccountNavTabs />
-
-      <div className='flex md:flex-row flex-col gap-4 items-start'>
-        
-        {/* Desktop sidebar */}
-        <aside id="sidebar-nav" className='hidden md:block w-[200px]'>
-          <nav className='flex flex-col gap-2'>
-            <Link href="/account" className='text-lg font-semibold tracking-tight'><LuBookUser className='inline' /> Account</Link>
-            <Link href="/account/submissions" className='text-lg font-semibold tracking-tight'><LuSquareCheckBig className='inline' /> Submissions</Link>
-            <Link href="/account/settings" className='text-lg font-semibold tracking-tight'><LuSettings className='inline' /> Settings</Link>
-          </nav>
-        </aside>
-
         <main className='flex-1 flex flex-col gap-6 w-full'>
           <div>
             <h1 className='text-2xl font-bold tracking-tight'>My Submissions</h1>
@@ -279,8 +262,6 @@ const SubmissionsPage = async () => {
         </>
       )}
         </main>
-      </div>
-    </div>
   )
 }
 

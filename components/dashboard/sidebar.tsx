@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { LuLayoutDashboard, LuMapPin, LuCalendar, LuSettings, LuUser } from 'react-icons/lu'
+import { LuLayoutDashboard, LuMapPin, LuCalendar, LuSettings, LuStore, LuUser, LuUsers } from 'react-icons/lu'
 
 const Sidebar = () => {
   return (
@@ -32,6 +32,22 @@ const Sidebar = () => {
      >
        <LuCalendar size={20} />
        <span className="font-medium">Events</span>
+     </Link>
+
+     <Link 
+       href="/dashboard/shops" 
+       className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-colors"
+     >
+       <LuStore size={20} />
+       <span className="font-medium">Shop Claims</span>
+     </Link>
+
+     <Link 
+       href="/dashboard/manage-users" 
+       className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/10 transition-colors"
+     >
+       <LuUsers size={20} />
+       <span className="font-medium">Manage Users</span>
      </Link>
 
      <div className="border-t border-white/20 my-4" />

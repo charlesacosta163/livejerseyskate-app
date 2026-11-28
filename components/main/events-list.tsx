@@ -13,7 +13,8 @@ interface Event {
   type: string
   created_at: string
   created_by: string
-  shop_id: string | null
+  shop_id: number | null
+  shop?: { id: number; name: string } | null
 }
 
 interface EventsListProps {
