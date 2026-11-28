@@ -43,6 +43,8 @@ export async function updateSession(request: NextRequest) {
   pathname === '/' ||
   pathname.startsWith('/spots') ||    // matches /spots, /spots/123, /spots/abc, etc.
   pathname.startsWith('/events') ||   // matches /events, /events/456, etc.
+  pathname.startsWith('/shops') ||    // matches /shops, /shops/3, etc.
+  pathname.startsWith('/map') ||
   pathname.startsWith('/login') ||
   pathname.startsWith('/auth') ||
   pathname === '/oauth/consent'

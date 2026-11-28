@@ -10,10 +10,9 @@ import { Button } from '@/components/ui/button'
 
 
 
-const LoginDropdownButton = async () => {
+type Profile = NonNullable<Awaited<ReturnType<typeof getOrCreateUserProfile>>>
 
-    const userProfile = await getOrCreateUserProfile()
-  
+const LoginDropdownButton = ({ userProfile }: { userProfile: Profile | null }) => {
 
   return (
     <>

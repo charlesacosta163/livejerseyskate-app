@@ -3,12 +3,16 @@ import Image from 'next/image';
 
 import liveJerseySkateLogo from '@/public/images/livejerseyskate-app-logo.png'
 
+import { getOrCreateUserProfile } from '@/lib/supabase/user-actions';
+import { hasRole } from '@/lib/roles';
+
 import LoginDropdownButton from './login-button';
 import MobileNav from './mobile-nav';
 import { navLinks } from './nav-links';
 
+const Navbar = async () => {
+  const userProfile = await getOrCreateUserProfile()
 
-const Navbar = () => {
   return (
     <header className="max-w-[1000px] w-full px-4 py-2">
             <nav className="flex justify-between items-center">
@@ -23,12 +27,25 @@ const Navbar = () => {
                         </Link>
                     ))}
 
-                    {/* Mobile dropdown */}
-                    <div className="sm:hidden">
-                        <MobileNav />
+                    {/* Desktop: login button / avatar menu */}
+                    <div className="hidden sm:block">
+                        <LoginDropdownButton userProfile={userProfile} />
                     </div>
 
-                    <LoginDropdownButton />
+                    {/* Mobile: hamburger (or the avatar when signed in) */}
+                    <div className="sm:hidden">
+                        <MobileNav
+                            user={
+                                userProfile
+                                    ? {
+                                          username: userProfile.username,
+                                          isShopOwner: hasRole(userProfile, 'shop_owner'),
+                                          isAdmin: hasRole(userProfile, 'admin'),
+                                      }
+                                    : null
+                            }
+                        />
+                    </div>
                 </section>
             </nav>
         </header>
